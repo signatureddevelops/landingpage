@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Legacy Run 2026 — Church of Scientology Organization</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#0a0d10; --slate:#10151b; --sky:#d7f2ff; --accent:#1db4ff; --accentDark:#108bc6; --gold:#ffd978; --muted:#93a3b5; --white:#fff;
+      --emerald:#0e3f3f; --emeraldDeep:#092c2c;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--ink);color:var(--white);font-family:Inter,system-ui,Segoe UI,Roboto,Helvetica,Arial,sans-serif;scroll-behavior:smooth}
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .wrap{width:min(1120px,90vw);margin:0 auto}
+    .btn{display:inline-block;padding:14px 22px;border-radius:999px;background:linear-gradient(135deg,var(--accent),var(--gold));color:#0b1320;font-weight:800;letter-spacing:.3px;box-shadow:0 10px 24px rgba(29,180,255,.2);transition:.2s}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 14px 28px rgba(29,180,255,.28)}
+    .btn.ghost{background:transparent;border:2px solid var(--accent);color:var(--white)}
+    header{position:sticky;top:0;z-index:50;background:rgba(10,13,16,.75);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.06)}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+    nav .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 30% 30%, var(--gold), #fff0 40%),linear-gradient(135deg,var(--accentDark),var(--emerald));border:1px solid rgba(255,255,255,.15)}
+    nav ul{list-style:none;display:flex;gap:22px;padding:0;margin:0}
+    nav a{color:var(--muted);font-weight:600}
+    nav a:hover{color:var(--white)}
+
+    /* Hero */
+    .hero{position:relative;overflow:hidden;background:linear-gradient(180deg, #0a0d10, #0a0d10 40%, #0d1520 100%)}
+    .hero::before{content:"";position:absolute;inset:-10% -10% auto -10%;height:520px;background:radial-gradient(80% 60% at 50% 0%, rgba(29,180,255,.20), rgba(29,180,255,0) 60%);} 
+    .grid{display:grid;grid-template-columns:1.3fr 1fr;gap:32px}
+    .eyebrow{color:var(--gold);letter-spacing:.35em;font-size:.8rem;font-weight:700;text-transform:uppercase}
+    h1{font-family:"Playfair Display",serif;font-size: clamp(2.2rem, 4.5vw, 4rem);line-height:1.05;margin:.3rem 0 .6rem}
+    .lead{color:#d2dde9;max-width:56ch;font-size:1.05rem}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 22px}
+    .chip{border:1px solid rgba(255,255,255,.14);color:#c9d6e3;padding:8px 12px;border-radius:999px;font-size:.88rem}
+    .heroCard{border:1px solid rgba(255,255,255,.1);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.03));border-radius:18px;padding:20px}
+
+    /* Countdown */
+    .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+    .tile{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;text-align:center;padding:16px 10px}
+    .tile .num{font-size:1.8rem;font-weight:800}
+    .tile .lab{font-size:.75rem;color:var(--muted);letter-spacing:.25em}
+
+    /* Sections */
+    section{padding:70px 0;border-top:1px solid rgba(255,255,255,.06)}
+    h2{font-family:"Playfair Display",serif;font-size: clamp(1.6rem,3vw,2.2rem);margin:0 0 12px}
+    .kicker{color:var(--muted);margin:0 0 24px}
+    .three{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:18px}
+    .price{font-weight:800;font-size:1.4rem;color:var(--gold)}
+
+    /* Pricing grid */
+    .pricing{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .pricing .card ul{margin:12px 0 0 18px}
+
+    /* Schedule */
+    .schedule{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .slot{display:flex;gap:12px;padding:12px;border:1px solid rgba(255,255,255,.08);border-radius:12px;background:rgba(255,255,255,.03)}
+    .time{width:92px;color:var(--gold);font-weight:700}
+
+    /* FAQ */
+    details{border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.03);padding:16px}
+    summary{cursor:pointer;font-weight:700}
+
+    /* Footer */
+    footer{padding:60px 0;background:linear-gradient(180deg,#0d1520,#0a0d10);border-top:1px solid rgba(255,255,255,.06)}
+    .footgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:22px}
+    .tiny{font-size:.85rem;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 980px){.grid{grid-template-columns:1fr} .three{grid-template-columns:1fr;}
+      .pricing{grid-template-columns:1fr;}
+      .schedule{grid-template-columns:1fr}
+      nav ul{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <nav>
+        <div class="brand"><div class="logo" aria-hidden="true"></div><strong>Legacy Run 2026</strong></div>
+        <ul>
+          <li><a href="#about">About</a></li>
+          <li><a href="#races">Races</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#course">Course</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#location">Location</a></li>
+        </ul>
+        <a class="btn" href="#register">Register</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap" style="padding:50px 0 24px">
+        <div class="grid">
+          <div>
+            <div class="eyebrow">Church of Scientology Organization • Community Marathon</div>
+            <h1>Legacy Run 2026 — Marathon Weekend</h1>
+            <p class="lead">A city‑route race day to celebrate health, service, and community. Choose your distance — <strong>Marathon</strong>, <strong>Half</strong>, <strong>10K</strong>, or <strong>5K</strong>. Family‑friendly, professionally timed, and open to all paces.</p>
+
+            <div class="badges">
+              <span class="chip">📍 Downtown — Start/Finish at Church of Scientology Org</span>
+              <span class="chip">📅 March 15, 2026</span>
+              <span class="chip">⏰ 7:00 AM Start</span>
+              <span class="chip">USATF Measured</span>
+            </div>
+
+            <div class="heroCard">
+              <div class="countdown" id="countdown">
+                <div class="tile"><div class="num" id="dd">00</div><div class="lab">DAYS</div></div>
+                <div class="tile"><div class="num" id="hh">00</div><div class="lab">HRS</div></div>
+                <div class="tile"><div class="num" id="mm">00</div><div class="lab">MINS</div></div>
+                <div class="tile"><div class="num" id="ss">00</div><div class="lab">SECS</div></div>
+              </div>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <a class="btn" href="#register">Snag Early‑Bird Entry</a>
+                <a class="btn ghost" href="#races">See Race Options</a>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <h3 style="margin:0 0 8px">What to Expect</h3>
+              <ul style="margin:0 0 6px 18px; color:#cfe2f0">
+                <li>Chip timing • USATF‑measured courses</li>
+                <li>Finisher medal & event tee for all distances</li>
+                <li>On‑course hydration, gels, first aid</li>
+                <li>Family finish festival with music & vendors</li>
+                <li>Charity partners & volunteer teams welcome</li>
+              </ul>
+              <p class="tiny">Note: Course and street closures coordinated with city officials. Subject to permitting.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="wrap">
+        <h2>Why Run Legacy?</h2>
+        <p class="kicker">Run for health. Run for service. Run together. Proceeds support local community outreach initiatives.</p>
+        <div class="three">
+          <div class="card"><strong>Inclusive & Inspiring</strong><br><span class="tiny">Walkers welcome, pacers on course, and clear cutoff windows for each distance.</span></div>
+          <div class="card"><strong>Pro Timing</strong><br><span class="tiny">Live results, split mats, and SMS/QR code look‑up for friends and family.</span></div>
+          <div class="card"><strong>Safety First</strong><br><span class="tiny">Medical support at start/finish and mobile units on course.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RACES -->
+    <section id="races">
+      <div class="wrap">
+        <h2>Choose Your Distance</h2>
+        <div class="three">
+          <div class="card">
+            <h3>Marathon • 26.2</h3>
+            <p class="tiny">USATF‑measured two‑loop city route. Cutoff 6:30:00.</p>
+          </div>
+          <div class="card">
+            <h3>Half Marathon • 13.1</h3>
+            <p class="tiny">One loop with shared start/finish. Cutoff 3:30:00.</p>
+          </div>
+          <div class="card">
+            <h3>10K & 5K</h3>
+            <p class="tiny">Fast out‑and‑back on closed roads. Great for PRs and first‑timers.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING/TIERS -->
+    <section id="pricing">
+      <div class="wrap">
+        <h2>Early‑Bird Pricing</h2>
+        <p class="kicker">Lock your bib now — prices rise as race day approaches.</p>
+        <div class="pricing">
+          <div class="card">
+            <h3>Marathon</h3>
+            <div class="price">$119</div>
+            <ul>
+              <li>Finisher medal + tee</li>
+              <li>6 on‑course aid stations / loop</li>
+              <li>Gear check • Pace groups</li>
+            </ul>
+            <p style="margin-top:14px"><a class="btn" href="#register">Register Marathon</a></p>
+          </div>
+          <div class="card">
+            <h3>Half Marathon</h3>
+            <div class="price">$89</div>
+            <ul>
+              <li>Finisher medal + tee</li>
+              <li>3 on‑course aid stations</li>
+              <li>Gear check • Pace groups</li>
+            </ul>
+            <p style="margin-top:14px"><a class="btn" href="#register">Register Half</a></p>
+          </div>
+          <div class="card">
+            <h3>10K</h3>
+            <div class="price">$49</div>
+            <ul>
+              <li>Finisher medal + tee</li>
+              <li>2 aid stations</li>
+              <li>Awards 1–3 overall + AG</li>
+            </ul>
+            <p style="margin-top:14px"><a class="btn" href="#register">Register 10K</a></p>
+          </div>
+          <div class="card">
+            <h3>5K</h3>
+            <div class="price">$39</div>
+            <ul>
+              <li>Finisher medal + tee</li>
+              <li>1 aid station</li>
+              <li>Stroller‑friendly</li>
+            </ul>
+            <p style="margin-top:14px"><a class="btn" href="#register">Register 5K</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COURSE / MAP -->
+    <section id="course">
+      <div class="wrap">
+        <h2>Course & Logistics</h2>
+        <div class="grid">
+          <div>
+            <div class="card">
+              <strong>Start / Finish</strong>
+              <p class="tiny">Church of Scientology Organization — plaza entrance. Detailed route map and street closure list released after permitting.</p>
+              <strong>Aid Stations</strong>
+              <p class="tiny">Every ~2 miles: water, electrolyte, gels (marathon/half), first aid.</p>
+              <strong>Bag Check</strong>
+              <p class="tiny">Open 6:00 AM — 1:30 PM near finish arch. Claim with bib.</p>
+              <strong>Cutoffs</strong>
+              <p class="tiny">Marathon 6:30 • Half 3:30 • 10K 1:45 • 5K 1:10.</p>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div style="aspect-ratio:16/10;border-radius:12px;border:1px solid rgba(255,255,255,.1);display:grid;place-items:center;background:linear-gradient(135deg,rgba(29,180,255,.12),rgba(255,255,255,.02))">
+                <div style="text-align:center;color:#cfe2f0">
+                  <div style="font-weight:800">Interactive Map Placeholder</div>
+                  <div class="tiny">Embed Google Map or GPX once route is finalized</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCHEDULE -->
+    <section id="schedule">
+      <div class="wrap">
+        <h2>Race Weekend Schedule</h2>
+        <div class="schedule">
+          <div class="slot"><div class="time">Fri • 12–7p</div><div><strong>Packet Pickup</strong><br><span class="tiny">Early bib & tee pickup at Org plaza hall.</span></div></div>
+          <div class="slot"><div class="time">Sat • 10a–4p</div><div><strong>Expo & Shakeout</strong><br><span class="tiny">Community vendors, charity partners, and 3K family fun run.</span></div></div>
+          <div class="slot"><div class="time">Sun • 6:00a</div><div><strong>Corrals Open</strong><br><span class="tiny">Gear check & pre‑race stretch.</span></div></div>
+          <div class="slot"><div class="time">Sun • 7:00a</div><div><strong>Marathon/Half Start</strong><br><span class="tiny">Pace teams at 10‑min intervals.</span></div></div>
+          <div class="slot"><div class="time">Sun • 7:20a</div><div><strong>10K Start</strong><br><span class="tiny">Wave releases every 2 minutes.</span></div></div>
+          <div class="slot"><div class="time">Sun • 7:35a</div><div><strong>5K Start</strong><br><span class="tiny">Strollers at back of corral.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA REGISTER -->
+    <section id="register">
+      <div class="wrap" style="text-align:center">
+        <h2>Get the Best Spots in the Corrals</h2>
+        <p class="kicker">Early‑bird pricing ends soon. Secure your bib in minutes.</p>
+        <p><a class="btn" href="#">Proceed to Checkout</a></p>
+        <p class="tiny">(Hook this button to Eventbrite, RunSignUp, Race Roster, or your checkout.)</p>
+      </div>
+    </section>
+
+    <!-- LOCATION -->
+    <section id="location">
+      <div class="wrap">
+        <h2>Location</h2>
+        <p class="kicker">Downtown — Church of Scientology Organization (Exact staging map released post‑permit)</p>
+        <div class="grid">
+          <div>
+            <div class="card">
+              <strong>Transit & Parking</strong>
+              <p class="tiny">Recommend rideshare. Limited garage parking nearby. Street closures posted 14 days prior.</p>
+              <strong>Room Blocks</strong>
+              <p class="tiny">Partner hotels announced with registration confirmation.</p>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div style="aspect-ratio:16/10;border-radius:12px;border:1px solid rgba(255,255,255,.1);display:grid;place-items:center;background:linear-gradient(135deg,rgba(29,180,255,.12),rgba(255,255,255,.02))">
+                <div style="text-align:center;color:#cfe2f0">
+                  <div style="font-weight:800">Map Embed Placeholder</div>
+                  <div class="tiny">Insert a Google Maps iframe here.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="wrap">
+        <h2>Frequently Asked Questions</h2>
+        <div class="three">
+          <details><summary>Is the event open to everyone?</summary><p class="tiny">Yes. All community members and visitors are welcome to participate or volunteer.</p></details>
+          <details><summary>Can I change my distance later?</summary><p class="tiny">You can switch distances until 7 days before race day (subject to capacity). Email support with your order number.</p></details>
+          <details><summary>Are strollers and pacers allowed?</summary><p class="tiny">Strollers are permitted in the 5K at the back. Official pace teams are available for Half & Marathon.</p></details>
+          <details><summary>Refunds and deferrals</summary><p class="tiny">All sales are final. If you cannot attend, you may defer to 2027 for a $20 fee by notifying us 14 days prior.</p></details>
+          <details><summary>Cutoff times</summary><p class="tiny">Marathon 6:30 • Half 3:30 • 10K 1:45 • 5K 1:10 to ensure safe road reopening.</p></details>
+          <details><summary>Volunteering</summary><p class="tiny">Great groups & individuals welcome. See the volunteer sign‑up below.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- SPONSORS / VOLUNTEER -->
+    <section id="community">
+      <div class="wrap">
+        <h2>Partners, Sponsors & Volunteers</h2>
+        <div class="grid">
+          <div class="card">
+            <strong>Sponsorship</strong>
+            <p class="tiny">Showcase your brand to thousands of runners and spectators. Booths, course branding, and finish‑line activations available.</p>
+            <p><a class="btn ghost" href="#">Download Sponsor Kit (PDF)</a></p>
+          </div>
+          <div class="card">
+            <strong>Volunteer</strong>
+            <p class="tiny">Groups welcome (aid stations, gear check, course marshals). Includes t‑shirt and snacks.</p>
+            <p><a class="btn ghost" href="#">Join Volunteer List</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footgrid">
+      <div>
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><div class="logo"></div><strong>Legacy Run 2026</strong></div>
+        <p class="tiny">© 2026 Legacy Run. All rights reserved.</p>
+        <p class="tiny">Health & safety guidelines will follow city requirements. Courses subject to permit approval.</p>
+      </div>
+      <div>
+        <strong>Contact</strong>
+        <p class="tiny">Email: info@legacyrun.org<br>Race Hotline: (000) 000‑0000</p>
+      </div>
+      <div>
+        <strong>Links</strong>
+        <p class="tiny"><a href="#faq">FAQ</a> • <a href="#register">Register</a> • <a href="#community">Volunteer</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Countdown — set to March 15, 2026 07:00:00 local time
+    const target = new Date('March 15, 2026 07:00:00').getTime();
+    const dd = document.getElementById('dd');
+    const hh = document.getElementById('hh');
+    const mm = document.getElementById('mm');
+    const ss = document.getElementById('ss');
+    function tick(){
+      const now = new Date().getTime();
+      let dist = Math.max(0, target - now);
+      const d = Math.floor(dist / (1000*60*60*24));
+      dist -= d * (1000*60*60*24);
+      const h = Math.floor(dist / (1000*60*60));
+      dist -= h * (1000*60*60);
+      const m = Math.floor(dist / (1000*60));
+      dist -= m * (1000*60);
+      const s = Math.floor(dist / 1000);
+      dd.textContent = String(d).padStart(2,'0');
+      hh.textContent = String(h).padStart(2,'0');
+      mm.textContent = String(m).padStart(2,'0');
+      ss.textContent = String(s).padStart(2,'0');
+    }
+    tick();
+    setInterval(tick,1000);
+  </script>
+</body>
+</html>
